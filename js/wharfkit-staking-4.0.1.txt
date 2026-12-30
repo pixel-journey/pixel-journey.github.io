@@ -1,0 +1,9 @@
+Vendored browser bundle for the staking page.
+
+Built from these exact packages:
+- @wharfkit/session@4.0.1
+- @wharfkit/web-renderer@4.0.1
+- @wharfkit/wallet-plugin-anchor@4.0.1
+- @wharfkit/wallet-plugin-cloudwallet@4.0.1
+
+The bundle exposes the global WharfKitStaking.
