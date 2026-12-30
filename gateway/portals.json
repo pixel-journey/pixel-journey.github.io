@@ -170,7 +170,7 @@
       "name": "PxSwap",
       "category": "trade",
       "summary": "Swap tokens and manage liquidity within the Pixel Journey ecosystem.",
-      "details": "PxSwap is planned as a place to swap tokens and manage liquidity.",
+      "details": "PxSwap is in development.",
       "milestone": null,
       "url": null,
       "existingUrl": null,
@@ -183,8 +183,8 @@
       "locked": false,
       "progress": null,
       "next": null,
-      "phaseEvidence": "No public PxSwap build and no Alpha listing on the original homepage portal grid.",
-      "phase": "concept"
+      "phaseEvidence": "Owner said PxSwap is in development and releasing soon.",
+      "phase": "alpha"
     },
     {
       "id": "px-staking",
@@ -246,8 +246,8 @@
       "locked": false,
       "progress": null,
       "next": null,
-      "phaseEvidence": "Owner described PxHive as coming soon. No public build was found in this repository.",
-      "phase": "concept"
+      "phaseEvidence": "Owner said mini games, including PxHive, are in development and releasing soon.",
+      "phase": "alpha"
     },
     {
       "id": "px-learn",

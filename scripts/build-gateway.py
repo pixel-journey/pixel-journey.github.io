@@ -182,12 +182,10 @@ def render_portal(entry: dict, discord: str, nested: bool = False) -> str:
           <span class="row-title">{e(entry["name"])}</span>
           <span class="row-summary">{e(entry["summary"])}</span>
           {milestone_line}
+          {journey(entry)}
         </span>
       </div>
-      <span style="display:flex;align-items:center;gap:8px;">
-        {journey(entry)}
-        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
-      </span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
     </div>
   </summary>
   <div class="portal-body">

@@ -408,10 +408,11 @@ h1 {
   max-width: none;
 }
 .portal .summary-row {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
 }
-.portal .summary-row > span:last-child {
-  margin-left: 56px;
+.portal .journey {
+  margin-top: 8px;
 }
 .journey-track {
   display: inline-flex;
@@ -601,12 +602,6 @@ details[open] > summary .chevron { transform: rotate(180deg); }
   .wide-row { grid-template-columns: 44px 1fr; }
   .wide-row .badge { grid-column: 2; justify-self: start; }
   .brand-name { font-size: 15px; }
-  .portal .summary-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .portal .summary-row > span:last-child {
-    margin-left: 56px;
-  }
   .journey { justify-content: flex-start; max-width: none; }
   .nested { margin-left: 8px; }
 }
