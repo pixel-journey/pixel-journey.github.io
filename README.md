@@ -89,7 +89,16 @@ We build in the open and hold every repository to the **PX Perfection Standard**
 
 This repository contains the source code and static assets deployed via GitHub Pages to [**pixeljourney.xyz**](https://pixeljourney.xyz).
 
-It is a pure static site (HTML + CSS + JavaScript). There is no build step or `package.json`.
+It is a static site (HTML + CSS + JavaScript) hosted by GitHub Pages from `main`. The public homepage is the PxPortals gateway. The October 2026 homepage is archived at [`/legacy/`](https://pixeljourney.xyz/legacy/) from commit `74b00509d1c0f7aaab0320c77dddb55a11dcb607` on 2026-12-30.
+
+Portal names, descriptions, statuses, milestones and URLs live in [`gateway/portals.json`](gateway/portals.json). After editing that file, regenerate the committed HTML:
+
+```bash
+python3 scripts/build-gateway.py
+python3 scripts/validate-gateway.py
+```
+
+GitHub Pages still serves the committed files as-is. Do not merge a gateway change until portal statuses have been confirmed.
 
 ### Quick Start
 ```bash
