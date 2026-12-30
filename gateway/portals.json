@@ -403,7 +403,7 @@
       "name": "PxDie",
       "category": "play",
       "summary": "Play an incremental dice deckbuilder.",
-      "details": "PxDie is an incremental dice deckbuilder. The current public build is available on this site.",
+      "details": "PxDie (dice.pxj) is an incremental dice deckbuilder. The current public build is available on this site.",
       "milestone": null,
       "url": null,
       "existingUrl": "/PxDie/",
