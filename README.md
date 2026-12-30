@@ -11,7 +11,7 @@
 [![Discord](https://img.shields.io/badge/💬_Discord-Join_the_Fam-5865F2?style=for-the-badge)](https://discord.gg/WQ59KEBSMp)
 [![X (Twitter)](https://img.shields.io/badge/𝕏-@PxJourney-000000?style=for-the-badge)](https://x.com/PxJourney)
 
-*1,050+ Days of Continuous Production • WAX Genesis & Multi-Chain Expansion • Following the **PX Perfection Standard***
+*Building on WAX since July 2023 • WAX Genesis & Multi-Chain Expansion • Following the **PX Perfection Standard***
 
 </div>
 
