@@ -42,8 +42,9 @@
   function applyFilter(mode) {
     var shown = 0;
     document.querySelectorAll("[data-portal]").forEach(function (el) {
-      var status = el.getAttribute("data-status");
-      var available = status === "live" || status === "beta" || status === "alpha" || !!el.getAttribute("data-existing");
+      var phase = el.getAttribute("data-phase");
+      var hasPublic = el.getAttribute("data-public") === "true";
+      var available = (phase === "alpha" || phase === "beta" || phase === "live") && hasPublic;
       var coming = !available;
       var match = mode === "all" || (mode === "available" && available) || (mode === "soon" && coming);
       el.hidden = !match;

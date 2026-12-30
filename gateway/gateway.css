@@ -397,6 +397,59 @@ h1 {
 .badge-beta, .badge-alpha { color: var(--acc2); }
 .badge-development, .badge-soon { color: var(--warn); }
 .badge-locked { color: var(--purple); }
+.badge-concept { color: var(--warn); }
+
+.journey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 8px;
+  max-width: none;
+}
+.portal .summary-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+.portal .summary-row > span:last-child {
+  margin-left: 56px;
+}
+.journey-track {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.journey-step {
+  width: 10px;
+  height: 10px;
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.journey-step.is-done { background: var(--acc); border-color: var(--acc); }
+.journey-step.is-current {
+  background: var(--acc2);
+  border-color: var(--tx);
+  outline: 2px solid var(--acc2);
+  outline-offset: 1px;
+}
+.journey-phase, .journey-next {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+.journey-phase { color: var(--tx); }
+.journey-next { color: var(--mut); font-weight: 500; }
+.journey-progress {
+  flex: 1 0 100%;
+  height: 4px;
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+}
+.journey-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+}
 .badge-legacy, .badge-paused { color: var(--mut); }
 
 details.group, details.portal, details.more, details.legend {
@@ -554,6 +607,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
   .portal .summary-row > span:last-child {
     margin-left: 56px;
   }
+  .journey { justify-content: flex-start; max-width: none; }
   .nested { margin-left: 8px; }
 }
 

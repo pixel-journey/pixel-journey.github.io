@@ -24,6 +24,13 @@ STATUS_LABELS = {
     "legacy": "Archived",
     "paused": "Paused",
 }
+PHASES = ("concept", "alpha", "beta", "live")
+PHASE_NAMES = {
+    "concept": "Concept",
+    "alpha": "Alpha",
+    "beta": "Beta",
+    "live": "Live",
+}
 
 LEGACY_IDS = [
     "pxj-extractable-upgrade-styles",
@@ -83,13 +90,46 @@ def e(value: object) -> str:
 
 
 def status_text(entry: dict) -> str:
+    if "phase" in entry:
+        return PHASE_NAMES[entry["phase"]]
     return STATUS_LABELS[entry["status"]]
 
 
 def badge(entry: dict) -> str:
+    key = entry.get("status") or entry.get("phase")
     return (
-        f'<span class="badge badge-{e(entry["status"])}">'
+        f'<span class="badge badge-{e(key)}">'
         f"{e(status_text(entry))}</span>"
+    )
+
+
+def journey(entry: dict) -> str:
+    phase = entry["phase"]
+    step = PHASES.index(phase) + 1
+    label = f"Phase {step} of 4: {PHASE_NAMES[phase]}"
+    if entry.get("locked"):
+        label += ", Locked"
+    steps = []
+    for index, phase_id in enumerate(PHASES, start=1):
+        state = "is-done" if index < step else "is-current" if index == step else ""
+        steps.append(f'<span class="journey-step {state}"></span>')
+    next_line = ""
+    if entry.get("next"):
+        next_line = f'<span class="journey-next">Next: {e(entry["next"])}</span>'
+    progress = ""
+    value = entry.get("progress")
+    if isinstance(value, (int, float)):
+        clamped = max(0, min(100, int(value)))
+        progress = (
+            f'<span class="journey-progress" aria-hidden="true">'
+            f'<span style="width:{clamped}%"></span></span>'
+        )
+    locked = '<span class="badge badge-locked">Locked</span>' if entry.get("locked") else ""
+    return (
+        f'<span class="journey" role="img" aria-label="{e(label)}">'
+        f'<span class="journey-track" aria-hidden="true">{"".join(steps)}</span>'
+        f'<span class="journey-phase">{e(PHASE_NAMES[phase])}</span>'
+        f"{next_line}{progress}{locked}</span>"
     )
 
 
@@ -118,13 +158,8 @@ def portal_links(entry: dict, discord: str) -> str:
             f'<a class="btn btn-secondary" href="{e(entry["docsUrl"])}">Read the docs</a>'
         )
     if not links:
-        if entry.get("status") == "locked":
-            return (
-                f'<p>Follow updates on '
-                f'<a href="{e(discord)}">Discord</a>.</p>'
-            )
         return (
-            f'<p>Coming soon. Follow updates on '
+            f'<p>Follow updates on '
             f'<a href="{e(discord)}">Discord</a>.</p>'
         )
     return '<div class="portal-links">' + "".join(links) + "</div>"
@@ -132,12 +167,13 @@ def portal_links(entry: dict, discord: str) -> str:
 
 def render_portal(entry: dict, discord: str, nested: bool = False) -> str:
     nest_class = " nested" if nested else ""
-    existing_attr = ' data-existing="true"' if entry.get("existingUrl") else ""
+    public = "true" if entry.get("url") or entry.get("existingUrl") else "false"
+    locked_attr = ' data-locked="true"' if entry.get("locked") else ""
     milestone_line = ""
-    if entry.get("status") == "locked" and entry.get("milestone"):
+    if entry.get("locked") and entry.get("milestone"):
         milestone_line = f'<span class="row-milestone">Unlocks after {e(entry["milestone"])}</span>'
     return f"""
-<details class="portal{nest_class}" id="portal-{e(entry["id"])}" data-portal data-status="{e(entry["status"])}"{existing_attr}>
+<details class="portal{nest_class}" id="portal-{e(entry["id"])}" data-portal data-phase="{e(entry["phase"])}" data-public="{public}"{locked_attr}>
   <summary>
     <div class="summary-row">
       <div class="summary-main">
@@ -149,7 +185,7 @@ def render_portal(entry: dict, discord: str, nested: bool = False) -> str:
         </span>
       </div>
       <span style="display:flex;align-items:center;gap:8px;">
-        {badge(entry)}
+        {journey(entry)}
         <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
       </span>
     </div>
@@ -353,7 +389,7 @@ def build_html(data: dict) -> str:
       <article class="card featured" id="portal-px-landing">
         <div class="featured-copy">
           <p class="kicker">Next up · PxLanding</p>
-          {badge(featured)}
+          {journey(featured)}
           <h2 id="featured-landing-title">One home for your whole journey.</h2>
           <p>{e(featured["details"])}</p>
           <ul class="feature-rows">
@@ -374,7 +410,7 @@ def build_html(data: dict) -> str:
       <article class="card featured hive" id="featured-px-hive">
         <div class="featured-copy">
           <p class="kicker">Flagship game · PxHive</p>
-          {badge(hive)}
+          {journey(hive)}
           <h2 id="featured-hive-title">Grow a colony. Gather nectar. Prestige the hive.</h2>
           <p>{e(hive["details"])}</p>
           <ul class="hive-points">
@@ -415,17 +451,17 @@ def build_html(data: dict) -> str:
 
     <section class="wrap section" id="portals" aria-labelledby="portals-title">
       <h2 id="portals-title">Upcoming PxPortals</h2>
-      <p class="section-lead">Each portal has a short description and a status label. Open a row for more detail.</p>
+      <p class="section-lead">Each portal has a short description and a journey phase. Open a row for more detail.</p>
       <p class="reviewed">Last reviewed: {e(data["reviewedOn"])}</p>
       <details class="legend" id="status-legend">
         <summary>
           <div class="summary-row">
-            <span class="row-title">What do these labels mean?</span>
+            <span class="row-title">What do these phases mean?</span>
             <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
           </div>
         </summary>
         <div class="legend-body">
-          <p><strong>Live</strong> — publicly available. <strong>Beta</strong> — usable preview. <strong>Alpha</strong> — early testing. <strong>In development</strong> — being built, not released. <strong>Coming soon</strong> — announced, no public release yet. <strong>Locked</strong> — waiting for a named milestone. <strong>Archived</strong> — historical page kept for reference.</p>
+          <p><strong>Concept</strong> — idea and design. <strong>Alpha</strong> — in development: core ideas still being shaped, edges being wired up. <strong>Beta</strong> — live testing with the community. <strong>Live</strong> — public release. <strong>Locked</strong> — waiting for a named milestone.</p>
         </div>
       </details>
       <div class="toolbar">
