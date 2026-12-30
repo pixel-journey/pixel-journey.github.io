@@ -34,10 +34,10 @@ Rather than rushing rigid hype cycles, Pixel Journey operates on **flexible, mil
 ### 🌱 Phase 1: WAX Genesis & Foundational Mastery (2023 – Spring 2024)
 * **Why WAX First:** We launched on the **WAX Blockchain** in 2023 for its carbon-neutral ethos, near-zero gas fees, rapid TPS, battle-tested **AtomicAssets** NFT standard, and seamless cross-chain bridges. It gave our community a friction-free sandbox to learn Web3 safely.
 * **The Pixal PFPs (Spring 2024):** We minted our genesis 10,000 **Pixal PFP** collection, establishing digital identity, fractionalized liquidity via **$WPIXAL** (R-WAX), and the foundation of our collector economy.
-* **The Sustainable $PXJ Economy:** Engineered for multi-year longevity with a predictable New Year's Eve minting model (~10% of remaining unminted supply allocated across `dao.pxj`, `team.pxj`, `dev.pxj`, `defi.pxj`, and `craft.pxj` pools).
+* **The Sustainable $PXJ Economy:** Engineered for multi-year longevity with a planned yearly issue of about 10% of remaining unissued supply. The 6 Jan 2026 issue of 810,000,000 PXJ went equally to `defi.pxj`, `collect.pxj`, `dev.pxj`, `team.pxj`, and `dao.pxj`. `craft.pxj` is not an annual vault.
 
 ### ⚙️ Phase 2: Ecosystem Mechanics & Community Governance (2024 – 2025)
-* **Recycling, Blending & Crafting:** Launched **Pixel Ingredient Packs** (`pixelpack.pixeljourney.xyz`) and deep crafting loops that teach on-chain asset management while rewarding active participation.
+* **Recycling, Blending & Crafting:** Pixel Ingredient Packs and crafting loops teach on-chain asset management. `pixelpack.pixeljourney.xyz` is not linked as a live unpacker.
 * **The Rock Council & Leaderboards:** Established community-driven governance via the **WaxRocks / Rock Council**, the **$KING of Pixals** mechanics, and live progression tracking at [**lb.pixeljourney.xyz**](https://lb.pixeljourney.xyz).
 * **Cross-Chain Horizons:** Expanded our educational footprint and bridging guides across **Ethereum, Polygon, Base, and Solana**, turning single-chain collectors into confident multi-chain navigators.
 
@@ -60,7 +60,7 @@ This repository connects directly to the broader **Pixel Journey** ecosystem of 
 | **Staking Portal** | [`stake.pixeljourney.xyz`](https://stake.pixeljourney.xyz) | Stake Pixals and ecosystem assets to earn sustainable **$PXJ** rewards. |
 | **Leaderboards** | [`lb.pixeljourney.xyz`](https://lb.pixeljourney.xyz) | Track Journey ranks, seasonal milestones, and community progression. |
 | **PxMarket** | [`market.pixeljourney.xyz`](https://market.pixeljourney.xyz) | Curated WAX NFT marketplace and **$WPIXAL** R-WAX integration. |
-| **Pack Unpacker** | [`pixelpack.pixeljourney.xyz`](https://pixelpack.pixeljourney.xyz) | Open Pixel Ingredient Packs and begin the crafting & recycling loop. |
+| **Pack unpacking** | Not a live front end | `pixelpack.pixeljourney.xyz` redirected to NeftyBlocks on 30 Dec 2026. Check the pack contract before you sign. |
 
 ### 🛠️ Engineering & Developer Ecosystem (`PxLabs`)
 We build in the open and hold every repository to the **PX Perfection Standard** (inspired by Google engineering practices and rigorous Web3 security):
@@ -76,7 +76,7 @@ We build in the open and hold every repository to the **PX Perfection Standard**
 
 ### 🧑‍🚀 For New Explorers & Collectors
 1. **[Take the Famous 5-Minute Pixel Quest](https://docs.pixeljourney.xyz/new-here-start-your-pixel-journey-here/the-famous-5-minute-pixel-quest):** Fast, friction-free onboarding into the ecosystem.
-2. **[Complete the First Wallet Quest](https://docs.pixeljourney.xyz/new-here-start-your-pixel-journey-here/first-wallet-quest):** Master self-custody on WAX (Anchor, Cloud Wallet, Wombat) with our safety-first checklist.
+2. **Create a WAX wallet.** Anchor is the primary wallet. My Cloud Wallet is the secondary browser wallet. Do not use Wombat or other wallet front ends that are down.
 3. **[Follow the Legendary 12-Step Progression Path](https://docs.pixeljourney.xyz/new-here-start-your-pixel-journey-here/your-pixel-journey-the-legendary-12-step-progression-path):** Acquire your first **Pixal PFP**, blend ingredients, stake for **$PXJ**, and climb the leaderboard.
 
 ### 💻 For Developers, Artists & Contributors
