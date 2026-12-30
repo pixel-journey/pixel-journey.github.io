@@ -3570,7 +3570,9 @@
         if (isLoggingOut) return;
 
         try {
-          // Check WAX Cloud Wallet first
+          // Check WAX Cloud Wallet first. If waxjs.js did not load, there is no
+          // Cloud Wallet session to restore, so continue to the Anchor check.
+          if (typeof waxjs !== 'undefined' && waxjs.WaxJS) {
           wax = new waxjs.WaxJS({
             rpcEndpoint: 'https://wax.greymass.com',
             tryAutoLogin: true
@@ -3644,6 +3646,7 @@
             // Complete loading process
             hideConnectionLoading();
             return;
+          }
           }
 
 
@@ -3794,8 +3797,10 @@
           }
         } catch (error) {
           hideConnectionLoading();
-          showErrorMessage('Auto login error:', error);
-          // Don't show error message to user for auto-login failures
+          const detail = error && error.message ? error.message : String(error || '');
+          if (detail) {
+            showErrorMessage('Could not restore the saved wallet session: ' + detail);
+          }
         }
 
 
