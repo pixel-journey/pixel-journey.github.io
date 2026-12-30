@@ -396,7 +396,7 @@ h1 {
 .badge-live { color: var(--ok); }
 .badge-beta, .badge-alpha { color: var(--acc2); }
 .badge-development, .badge-soon { color: var(--warn); }
-.badge-locked { color: var(--purple); white-space: normal; }
+.badge-locked { color: var(--purple); }
 .badge-legacy, .badge-paused { color: var(--mut); }
 
 details.group, details.portal, details.more, details.legend {
@@ -414,9 +414,9 @@ summary {
 summary::-webkit-details-marker { display: none; }
 .summary-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
-  align-items: center;
+  align-items: start;
   padding: 14px;
   min-height: 64px;
 }
@@ -446,8 +446,19 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 .portal-stack { min-width: 0; display: grid; gap: 8px; }
 .nested { margin: 0 0 0 18px; display: grid; gap: 8px; }
 .summary-main, .summary-row > span { min-width: 0; }
-.row-title, .row-summary { display: block; }
-.badge-locked { max-width: 14rem; }
+.row-title, .row-summary, .row-milestone { display: block; }
+.row-milestone {
+  margin-top: 4px;
+  color: var(--purple);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.summary-row > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
 
 .toolbar {
   display: flex;
@@ -537,6 +548,13 @@ details[open] > summary .chevron { transform: rotate(180deg); }
   .wide-row { grid-template-columns: 44px 1fr; }
   .wide-row .badge { grid-column: 2; justify-self: start; }
   .brand-name { font-size: 15px; }
+  .portal .summary-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal .summary-row > span:last-child {
+    margin-left: 56px;
+  }
+  .nested { margin-left: 8px; }
 }
 
 @media (max-width: 360px) {

@@ -83,11 +83,7 @@ def e(value: object) -> str:
 
 
 def status_text(entry: dict) -> str:
-    status = entry["status"]
-    if status == "locked":
-        milestone = entry.get("milestone") or ""
-        return f"Locked · Unlocks after {milestone}"
-    return STATUS_LABELS[status]
+    return STATUS_LABELS[entry["status"]]
 
 
 def badge(entry: dict) -> str:
@@ -122,6 +118,11 @@ def portal_links(entry: dict, discord: str) -> str:
             f'<a class="btn btn-secondary" href="{e(entry["docsUrl"])}">Read the docs</a>'
         )
     if not links:
+        if entry.get("status") == "locked":
+            return (
+                f'<p>Follow updates on '
+                f'<a href="{e(discord)}">Discord</a>.</p>'
+            )
         return (
             f'<p>Coming soon. Follow updates on '
             f'<a href="{e(discord)}">Discord</a>.</p>'
@@ -132,9 +133,9 @@ def portal_links(entry: dict, discord: str) -> str:
 def render_portal(entry: dict, discord: str, nested: bool = False) -> str:
     nest_class = " nested" if nested else ""
     existing_attr = ' data-existing="true"' if entry.get("existingUrl") else ""
-    milestone = ""
+    milestone_line = ""
     if entry.get("status") == "locked" and entry.get("milestone"):
-        milestone = f'<p>Unlocks after {e(entry["milestone"])}.</p>'
+        milestone_line = f'<span class="row-milestone">Unlocks after {e(entry["milestone"])}</span>'
     return f"""
 <details class="portal{nest_class}" id="portal-{e(entry["id"])}" data-portal data-status="{e(entry["status"])}"{existing_attr}>
   <summary>
@@ -144,6 +145,7 @@ def render_portal(entry: dict, discord: str, nested: bool = False) -> str:
         <span>
           <span class="row-title">{e(entry["name"])}</span>
           <span class="row-summary">{e(entry["summary"])}</span>
+          {milestone_line}
         </span>
       </div>
       <span style="display:flex;align-items:center;gap:8px;">
@@ -154,7 +156,6 @@ def render_portal(entry: dict, discord: str, nested: bool = False) -> str:
   </summary>
   <div class="portal-body">
     <p>{e(entry["details"])}</p>
-    {milestone}
     {portal_links(entry, discord)}
   </div>
 </details>"""
