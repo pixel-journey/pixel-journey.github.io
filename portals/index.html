@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pixel Journey — PxPortals</title>
+  <meta name="description" content="Pixel Journey is a community adventure for learning Web3 by doing. Start with a guide, explore the portals we use today, or see what we are building next.">
+  <link rel="canonical" href="https://pixeljourney.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pixeljourney.xyz/">
+  <meta property="og:title" content="Pixel Journey — PxPortals">
+  <meta property="og:description" content="Pixel Journey is a community adventure for learning Web3 by doing. Start with a guide, explore the portals we use today, or see what we are building next.">
+  <meta property="og:image" content="https://pixeljourney.xyz/gateway/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pixel Journey — PxPortals">
+  <meta name="twitter:description" content="Pixel Journey is a community adventure for learning Web3 by doing. Start with a guide, explore the portals we use today, or see what we are building next.">
+  <meta name="twitter:image" content="https://pixeljourney.xyz/gateway/assets/social-card.png">
+  <meta name="theme-color" content="#060b12">
+  <link rel="icon" href="/gateway/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/logo.png">
+  <link rel="preload" href="/gateway/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/gateway/gateway.css" as="style">
+  <link rel="stylesheet" href="/gateway/gateway.css">
+  <script>
+    (function () {
+      var legacyIds = ["pxj-extractable-upgrade-styles", "preloader", "preloader-status", "pxj-hero-viewport", "js-rotating", "navigation-connect", "navigation", "logo", "countdown", "viewport", "wall", "pxj-main-stage", "pxj-itinerary-section", "pxj-pixal-lab-section", "pxj-lab-roll-btn", "pxj-lab-viewport", "pxj-lab-badge", "pxj-lab-media", "pxj-lab-img", "pxj-lab-title", "pxj-lab-subtitle", "pxj-gen-bar", "pxj-gen-seed", "pxj-gen-species", "pxj-stat-mint", "pxj-stat-owner", "pxj-stat-market", "pxj-stat-status", "pxj-lab-note", "pxj-lab-buy-link", "pxj-lab-explorer-link", "pxj-portals-section", "pxj-cnt-all", "pxj-cnt-live", "pxj-cnt-beta", "pxj-cnt-alpha", "pxj-portals-mount", "pxj-art-section", "waxrockscouncil", "pxj-knowledge-section"];
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (legacyIds.indexOf(hash) !== -1) {
+        location.replace("/legacy/" + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#gw-main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/img/logo.png" width="40" height="33" alt="">
+        <span>
+          <span class="brand-name">Pixel Journey</span>
+          <span class="brand-sub">PxPortals</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Gateway">
+        <a href="#portals">Portals</a>
+        <a href="#available">Available now</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <div class="header-actions">
+        <a class="orig-link" href="/legacy/">Original site</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4.5A7.5 7.5 0 1 0 19.5 12 6 6 0 0 1 12 4.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="gw-main">
+    <section class="wrap hero">
+      <p class="kicker">Pixel Journey · PxPortals</p>
+      <h1>Welcome to the next Pixel Journey.</h1>
+      <p class="lead">Pixel Journey is a community adventure for learning Web3 by doing. Start with a guide, explore the portals we use today, or see what we are building next.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="featured-landing-title">
+      <article class="card featured" id="portal-px-landing">
+        <div class="featured-copy">
+          <p class="kicker">Next up · PxLanding</p>
+          <span class="badge badge-development">In development</span>
+          <h2 id="featured-landing-title">One home for your whole journey.</h2>
+          <p>PxLanding will bring onboarding, project news and every PxPortal together, with a starting path for newcomers and quick access for returning explorers.</p>
+          <ul class="feature-rows">
+            <li><strong>Start here</strong><span>Guided first steps</span></li>
+            <li><strong>Your portals</strong><span>Learn, collect, trade and play</span></li>
+            <li><strong>The journey continues</strong><span>News and milestones</span></li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="#portals">See upcoming PxPortals</a>
+            <a class="btn btn-secondary" href="https://discord.gg/WQ59KEBSMp">Follow launch updates</a>
+          </div>
+        </div>
+        <div class="featured-art">
+<svg viewBox="0 0 220 220" role="img" aria-label="Pixel Journey diamond mark">
+  <defs>
+    <linearGradient id="pjg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <polygon points="110,12 198,86 110,208 22,86" fill="url(#pjg)" stroke="#ccfbf1" stroke-width="4"/>
+  <rect x="86" y="86" width="48" height="48" rx="6" fill="#04131a" stroke="#5eead4" stroke-width="4"/>
+  <rect x="100" y="100" width="20" height="20" fill="#2dd4bf"/>
+  <rect x="34" y="40" width="10" height="10" fill="#2dd4bf"/>
+  <rect x="176" y="48" width="8" height="8" fill="#38bdf8"/>
+  <rect x="168" y="168" width="10" height="10" fill="#a855f7"/>
+</svg></div>
+      </article>
+    </section>
+
+    <section class="wrap" aria-labelledby="featured-hive-title">
+      <article class="card featured hive" id="featured-px-hive">
+        <div class="featured-copy">
+          <p class="kicker">Flagship game · PxHive</p>
+          <span class="badge badge-soon">Coming soon</span>
+          <h2 id="featured-hive-title">Grow a colony. Gather nectar. Prestige the hive.</h2>
+          <p>Grow a colony around your queen on a meadow, gathering nectar from flowers that appear at random. Recruit workers, defenders and rarer bees, raise structures that turn nectar into honey, and unlock a six-branch skill tree. When a run is ready, prestige or ascend for prestige XP and royal jelly.</p>
+          <ul class="hive-points">
+            <li><strong>Meadow colony.</strong> Raise workers, defenders and rarer bees around your queen.</li>
+            <li><strong>Nectar to honey.</strong> Flowers appear at random; structures boost production.</li>
+            <li><strong>Skill tree and prestige.</strong> Unlock six branches, then ascend for prestige XP and royal jelly.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="#portal-px-hive">Read the PxHive teaser</a>
+            <a class="btn btn-secondary" href="https://discord.gg/WQ59KEBSMp">Follow launch updates</a>
+          </div>
+        </div>
+        <div class="featured-art">
+<svg viewBox="0 0 220 220" role="img" aria-label="PxHive honeycomb mark">
+  <polygon points="110,18 168,52 168,120 110,154 52,120 52,52" fill="#134e4a" stroke="#5eead4" stroke-width="4"/>
+  <polygon points="110,42 148,64 148,108 110,130 72,108 72,64" fill="#0f766e" stroke="#99f6e4" stroke-width="3"/>
+  <circle cx="110" cy="86" r="16" fill="#fbbf24"/>
+  <rect x="46" y="158" width="18" height="18" fill="#2dd4bf"/>
+  <rect x="156" y="162" width="14" height="14" fill="#38bdf8"/>
+  <rect x="100" y="176" width="20" height="20" fill="#a855f7"/>
+</svg></div>
+      </article>
+    </section>
+
+    <section class="wrap section" id="available" aria-labelledby="available-title">
+      <h2 id="available-title">Available now</h2>
+      <p class="section-lead">These destinations are ready to open today.</p>
+      <div class="row-list">
+        
+<a class="card wide-row" href="https://docs.pixeljourney.xyz">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 0-2 2V4zm2 2v12.2A4 4 0 0 1 8 18h8V7a1 1 0 0 0-1-1H8z"/></svg></span>
+  <span>
+    <span class="row-title">Documentation</span>
+    <span class="row-summary">Guides for wallets, collecting, crafting, and building on Pixel Journey.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+
+<a class="card wide-row" href="https://docs.pixeljourney.xyz/new-here-start-your-pixel-journey-here/new-here-start-your-pixel-journey">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4zm0 2.2 6 3v4.7c0 3.7-2.4 5.8-6 7-3.6-1.2-6-3.3-6-7V8.2l6-3z"/></svg></span>
+  <span>
+    <span class="row-title">New here? 5-Minute Pixel Quest</span>
+    <span class="row-summary">A short starting path for newcomers, published in the Pixel Journey docs.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+
+<a class="card wide-row" href="https://github.com/pixel-journey">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.6s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.6 3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.8-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+  <span>
+    <span class="row-title">GitHub</span>
+    <span class="row-summary">Public Pixel Journey repositories, including docs and educational labs.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+
+<a class="card wide-row" href="https://discord.gg/WQ59KEBSMp">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.3 5.2A17 17 0 0 0 15.5 4l-.4.8a15 15 0 0 1 3.3 1.1 12.6 12.6 0 0 0-10.8 0A15 15 0 0 1 10.9 4.8L10.5 4A17 17 0 0 0 6.7 5.2 18 18 0 0 0 4 16.3a16.6 16.6 0 0 0 5 2.5l.6-1a10.7 10.7 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.4 0l.4.3a10.7 10.7 0 0 1-1.7.8l.6 1a16.6 16.6 0 0 0 5-2.5 18 18 0 0 0-2.7-11.1zM9.7 14.3c-.8 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7zm4.6 0c-.8 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5 1.7z"/></svg></span>
+  <span>
+    <span class="row-title">Discord</span>
+    <span class="row-summary">Community chat, launch updates, and help from other explorers.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+      </div>
+      <details class="more" id="more-existing">
+        <summary>
+          <div class="summary-row">
+            <span>
+              <span class="row-title">More existing sites</span>
+              <span class="row-summary">Staking, leaderboards, the current market preview, and the original homepage.</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+          </div>
+        </summary>
+        <div class="more-body row-list">
+          
+<a class="card wide-row" href="/legacy/">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+  <span>
+    <span class="row-title">Original homepage</span>
+    <span class="row-summary">The earlier Pixel Journey landing page, including the Pixal Lab, art, and resource library.</span>
+  </span>
+  <span class="badge badge-legacy">Archived</span>
+</a>
+
+<a class="card wide-row" href="https://stake.pixeljourney.xyz">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+  <span>
+    <span class="row-title">Current staking portal</span>
+    <span class="row-summary">The staking site already published at stake.pixeljourney.xyz.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+
+<a class="card wide-row" href="https://lb.pixeljourney.xyz">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+  <span>
+    <span class="row-title">Collector leaderboards</span>
+    <span class="row-summary">Journey ranks and community progression at lb.pixeljourney.xyz.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+
+<a class="card wide-row" href="/market-alphatest/">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+  <span>
+    <span class="row-title">Current PxMarket preview</span>
+    <span class="row-summary">The marketplace preview currently served from the market subdomain.</span>
+  </span>
+  <span class="badge badge-alpha">Alpha</span>
+</a>
+
+<a class="card wide-row" href="/staking.html">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+  <span>
+    <span class="row-title">Staking dashboard page</span>
+    <span class="row-summary">The on-site staking dashboard kept at its original path.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+
+<a class="card wide-row" href="/journeyLB.html">
+  <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+  <span>
+    <span class="row-title">Journey leaderboard page</span>
+    <span class="row-summary">The on-site leaderboard page kept at its original path.</span>
+  </span>
+  <span class="badge badge-live">Live</span>
+</a>
+        </div>
+      </details>
+    </section>
+
+    <section class="wrap section" id="portals" aria-labelledby="portals-title">
+      <h2 id="portals-title">Upcoming PxPortals</h2>
+      <p class="section-lead">Each portal has a short description and a status label. Open a row for more detail.</p>
+      <p class="reviewed">Last reviewed: 2026-12-30</p>
+      <details class="legend" id="status-legend">
+        <summary>
+          <div class="summary-row">
+            <span class="row-title">What do these labels mean?</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+          </div>
+        </summary>
+        <div class="legend-body">
+          <p><strong>Live</strong> — publicly available. <strong>Beta</strong> — usable preview. <strong>Alpha</strong> — early testing. <strong>In development</strong> — being built, not released. <strong>Coming soon</strong> — announced, no public release yet. <strong>Locked</strong> — waiting for a named milestone. <strong>Archived</strong> — historical page kept for reference.</p>
+        </div>
+      </details>
+      <div class="toolbar">
+        <button class="ghost-btn" id="expand-all" type="button">Expand all</button>
+        <button class="ghost-btn" id="collapse-all" type="button">Collapse all</button>
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="available" aria-pressed="false">Available now</button>
+        <button class="filter-btn" type="button" data-filter="soon" aria-pressed="false">Coming soon</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      
+<details class="group" id="group-trade" open>
+  <summary>
+    <div class="summary-row">
+      <span>
+        <span class="row-title">Trade &amp; collect</span>
+        <span class="row-summary">Marketplaces, swaps, staking, and crafting for Pixel Journey collectibles.</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="group-count">4</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="group-body portal-grid">
+    <div class="portal-stack">
+<details class="portal" id="portal-px-market" data-portal data-status="alpha" data-existing="true">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxMarket</span>
+          <span class="row-summary">Discover and trade Pixals, ingredients and other WAX collectibles in Pixel Journey&#x27;s own marketplace.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>The next version of Pixel Journey&#x27;s marketplace. A public alpha preview of the current market is already available.</p>
+    
+    <div class="portal-links"><a class="btn btn-secondary" href="/market-alphatest/">Open alpha preview</a><a class="btn btn-secondary" href="https://docs.pixeljourney.xyz">Read the docs</a></div>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-swap" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxSwap</span>
+          <span class="row-summary">Swap tokens and manage liquidity within the Pixel Journey ecosystem.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxSwap is planned as a place to swap tokens and manage liquidity. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-staking" data-portal data-status="soon" data-existing="true">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxStaking</span>
+          <span class="row-summary">Stake Pixel Journey collectibles and follow your staking positions.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>A new PxStaking portal is planned. The current staking site remains available while that work continues.</p>
+    
+    <div class="portal-links"><a class="btn btn-secondary" href="https://stake.pixeljourney.xyz">Open current version</a></div>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-craft" data-portal data-status="locked">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxCraft</span>
+          <span class="row-summary">Recycle collectibles, combine ingredients and craft new Pixel Journey creations.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-locked">Locked · Unlocks after crafting contracts pass testing</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxCraft is the suggested name for the next recycling and crafting portal. It stays locked until crafting contracts pass testing.</p>
+    <p>Unlocks after crafting contracts pass testing.</p>
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div>
+  </div>
+</details>
+<details class="group" id="group-learn" open>
+  <summary>
+    <div class="summary-row">
+      <span>
+        <span class="row-title">Learn, explore &amp; community</span>
+        <span class="row-summary">Learning, wallets, community tools, and governance.</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="group-count">5</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="group-body portal-grid">
+    <div class="portal-stack">
+<details class="portal" id="portal-px-learn" data-portal data-status="alpha">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxLearn</span>
+          <span class="row-summary">Learn Web3 through interactive lessons, quests and progress tracking.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxLearn is planned as an interactive learning portal. Coming soon. Follow updates on Discord.</p>
+    
+    <div class="portal-links"><a class="btn btn-secondary" href="https://docs.pixeljourney.xyz">Read the docs</a></div>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-wallet" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxWallet</span>
+          <span class="row-summary">View your Pixel Journey assets and keep track of WAX account resources.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxWallet is planned as a companion for Pixel Journey assets and WAX account resources. PxVault sits with PxWallet for key and passkey storage. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details><div class="nested">
+<details class="portal nested" id="portal-px-vault" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxVault</span>
+          <span class="row-summary">Generate and safely store private keys and passkeys as part of PxWallet.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxVault is part of PxWallet. It helps you generate private keys and passkeys and keep them stored safely. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div></div><div class="portal-stack">
+<details class="portal" id="portal-px-hot" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxHot</span>
+          <span class="row-summary">A hot-or-not game for Pixals, collections and WAX tokens.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxHot is Pixel Journey&#x27;s hot-or-not sentiment and prediction mini-game. Vote head-to-head on Pixals from the same template or between collections, rate collections from 1 to 10, and rate WAX fungible and meme tokens. Votes use small PXJ micro-payments: part goes to the holder of the PFP being voted on, and voters who predict the crowd best can earn a share of vote rewards. Least-voted PFPs can accrue PXJ cashback that holders may later recycle into a Pixel ingredient pack. Details at launch.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-dao" data-portal data-status="locked">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxDAO</span>
+          <span class="row-summary">Take part in community decisions with the WaxRocks Council.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-locked">Locked · Unlocks after governance contracts and voting process are ready</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxDAO is the suggested public name for community decisions growing out of the WaxRocks Council. It stays locked until governance contracts and the voting process are ready.</p>
+    <p>Unlocks after governance contracts and voting process are ready.</p>
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div>
+  </div>
+</details>
+<details class="group" id="group-play">
+  <summary>
+    <div class="summary-row">
+      <span>
+        <span class="row-title">Play</span>
+        <span class="row-summary">PxHive, tower defence, and other playable experiments.</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="group-count">5</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="group-body portal-grid">
+    <div class="portal-stack">
+<details class="portal" id="portal-px-hive" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2.5 16.5 5v5L12 12.5 7.5 10V5L12 2.5zm-6.5 8L10 13v5l-4.5 2.5L1 18v-5l4.5-2.5zm13 0L23 13v5l-4.5 2.5L14 18v-5l4.5-2.5zM12 13.5 16.5 16v5L12 23.5 7.5 21v-5L12 13.5z"/></svg></span>
+        <span>
+          <span class="row-title">PxHive</span>
+          <span class="row-summary">Pixel Journey&#x27;s flagship mini-game: a roguelike idle beehive simulator.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>Grow a colony around your queen on a meadow, gathering nectar from flowers that appear at random. Recruit workers, defenders and rarer bees, raise structures that turn nectar into honey, and unlock a six-branch skill tree. When a run is ready, prestige or ascend for prestige XP and royal jelly.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-games" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxGames</span>
+          <span class="row-summary">Mini-games and animal-themed characters arriving in Season 2.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxGames is a suggested grouping for upcoming mini-games and Season 2 characters. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-td" data-portal data-status="alpha">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxTD</span>
+          <span class="row-summary">Pixel Journey&#x27;s tower-defence concept, with crossover mini-games planned for PxHive and a later game.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxTD is Pixel Journey&#x27;s tower-defence concept. Reskinned crossover tower-defence mini-games are planned inside PxHive, where they spend honey and royal jelly, and in a future game. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-die" data-portal data-status="alpha" data-existing="true">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxDie</span>
+          <span class="row-summary">Play an incremental dice deckbuilder.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxDie is an incremental dice deckbuilder. The current public build is available on this site.</p>
+    
+    <div class="portal-links"><a class="btn btn-secondary" href="/PxDie/">Open current version</a></div>
+  </div>
+</details></div><div class="portal-stack">
+<details class="portal" id="portal-px-tap" data-portal data-status="alpha" data-existing="true">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxTap</span>
+          <span class="row-summary">Try one of Pixel Journey&#x27;s experimental mini-games.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxTap is an experimental Pixel Journey mini-game. The current public build is available on this site.</p>
+    
+    <div class="portal-links"><a class="btn btn-secondary" href="/PxTap/">Open current version</a></div>
+  </div>
+</details></div>
+  </div>
+</details>
+<details class="group" id="group-tools">
+  <summary>
+    <div class="summary-row">
+      <span>
+        <span class="row-title">PxTools</span>
+        <span class="row-summary">Small utilities for exploring and managing Web3 on WAX.</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="group-count">6</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="group-body portal-grid">
+    <div class="portal-stack">
+<details class="portal" id="portal-px-tools" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxTools</span>
+          <span class="row-summary">Small, focused utilities for exploring and managing Web3 on WAX.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxTools is the family name for smaller Pixel Journey utilities. Companion apps in this group are listed below. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details><div class="nested">
+<details class="portal nested" id="portal-md-companion" data-portal data-status="alpha">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">MD Companion</span>
+          <span class="row-summary">Plan mining sessions, compare loadouts and follow Mine Drops activity on WAX.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>MD Companion is a Mine Drops helper kept under PxTools. No public URL is published yet. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details>
+<details class="portal nested" id="portal-roostwell-otc" data-portal data-status="alpha">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">Roostwell OTC</span>
+          <span class="row-summary">Compare the value of both sides of a Chick &amp; Rich trade and prepare an offer.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>Roostwell OTC is a Chick &amp; Rich trade helper kept under PxTools. No public URL is published yet. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details>
+<details class="portal nested" id="portal-wax-bulk-otc" data-portal data-status="alpha">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">WAX Bulk OTC</span>
+          <span class="row-summary">Build, review and sign bulk NFT trades, or send multiple NFTs in batches.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>WAX Bulk OTC is a bulk NFT trade helper kept under PxTools. No public URL is published yet. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details>
+<details class="portal nested" id="portal-chick-rich-quant" data-portal data-status="alpha">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">Chick &amp; Rich Quant Suite</span>
+          <span class="row-summary">Explore Chick &amp; Rich economies, pack values and market data.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-alpha">Alpha</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>The Chick &amp; Rich Quant Suite is an analytics helper kept under PxTools. No public URL is published yet. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div></div><div class="portal-stack">
+<details class="portal" id="portal-px-sim" data-portal data-status="soon">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxSim</span>
+          <span class="row-summary">Test crafting, blending and staking strategies in a simulator.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxSim is planned as a simulator for crafting, blending and staking strategies. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div>
+  </div>
+</details>
+<details class="group" id="group-builders">
+  <summary>
+    <div class="summary-row">
+      <span>
+        <span class="row-title">Builders</span>
+        <span class="row-summary">Shared packages, interface pieces, and developer resources.</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="group-count">3</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="group-body portal-grid">
+    <div class="portal-stack">
+<details class="portal" id="portal-px-packages" data-portal data-status="development">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxPackages</span>
+          <span class="row-summary">Shared building blocks that give Pixel Journey portals a consistent experience.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-development">In development</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxPackages is the shared framework for upcoming PxPortals. Coming soon as a public portal. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details><div class="nested">
+<details class="portal nested" id="portal-px-ui" data-portal data-status="development">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxUI</span>
+          <span class="row-summary">The shared visual components and design system for PxPortals.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-development">In development</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>PxUI is the shared visual system nested under PxPackages. Coming soon. Follow updates on Discord.</p>
+    
+    <p>Coming soon. Follow updates on <a href="https://discord.gg/WQ59KEBSMp">Discord</a>.</p>
+  </div>
+</details></div></div><div class="portal-stack">
+<details class="portal" id="portal-px-dev" data-portal data-status="soon" data-existing="true">
+  <summary>
+    <div class="summary-row">
+      <div class="summary-main">
+        <span class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 8v8l9 6 9-6V8l-9-6zm0 2.3 6.5 4.3v6.8L12 19.7 5.5 15.4V8.6L12 4.3z"/></svg></span>
+        <span>
+          <span class="row-title">PxDev</span>
+          <span class="row-summary">Learn to build Web3 applications through Pixel Journey&#x27;s code examples.</span>
+        </span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="badge badge-soon">Coming soon</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4 5.3 10.7z"/></svg>
+      </span>
+    </div>
+  </summary>
+  <div class="portal-body">
+    <p>The dedicated PxDev portal is still coming soon. The public GitHub organization is available now.</p>
+    
+    <div class="portal-links"><a class="btn btn-secondary" href="https://github.com/pixel-journey">Open GitHub organization</a></div>
+  </div>
+</details></div>
+  </div>
+</details>
+    </section>
+
+    <section class="wrap section" id="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">The journey so far and next</h2>
+      <p class="section-lead">Pixel Journey started on WAX in 2023 as a place to learn Web3 by collecting, playing and building together.</p>
+      <ol class="timeline">
+        <li class="card"><span class="when">2023</span><span>Pixel Journey begins on WAX as a Web3 learning and collecting project.</span></li>
+        <li class="card"><span class="when">2024–2025</span><span>Pixals, staking, recycling and crafting, leaderboards and the WaxRocks Council grow the community.</span></li>
+        <li class="card"><span class="when">2025–2026</span><span>Experimental mini-apps lead toward shared packages and a new generation of PxPortals.</span></li>
+        <li class="card"><span class="when">Now</span><span>Existing portals remain available, and the next generation is in development. PxHive is the flagship game on the way.</span></li>
+        <li class="card"><span class="when">Next</span><span>PxLanding, followed by further PxPortals as each one meets its release milestones.</span></li>
+      </ol>
+      <p class="section-lead" style="margin-top:14px;">We release each portal when it is ready. Plans may change as we build and learn.</p>
+    </section>
+
+    <section class="wrap">
+      <article class="card legacy-card">
+        <h2>Visit the original Pixel Journey site.</h2>
+        <p>Our earlier homepage is preserved here, including the Pixal Lab, Season 1 art, WaxRocks Council and resource library. Use it until the new portals are ready.</p>
+        <a class="btn btn-primary" href="/legacy/">Open the original site</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Pixel Journey community</p>
+      <nav class="footer-links" aria-label="Community">
+        <a href="https://discord.gg/WQ59KEBSMp">Discord</a>
+        <a href="https://x.com/PxJourney">X</a>
+        <a href="https://t.me/pixel_journey">Telegram</a>
+        <a href="https://github.com/pixel-journey">GitHub</a>
+        <a href="https://docs.pixeljourney.xyz">Docs</a>
+        <a href="mailto:support@pixeljourney.xyz">support@pixeljourney.xyz</a>
+        <a href="/legacy/">Original site</a>
+      </nav>
+      <p class="safety">Use only links published by Pixel Journey. Never share a private key or seed phrase.</p>
+    </div>
+  </footer>
+  <script src="/gateway/gateway.js" defer></script>
+</body>
+</html>
