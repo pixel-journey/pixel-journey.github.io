@@ -2349,9 +2349,6 @@
   </style>
 
 
-  <script src="https://unpkg.com/anchor-link@3"></script>
-  <script src="https://unpkg.com/anchor-link-browser-transport@3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@greymass//dist/eosio.min.js"></script>
 </head>
 
 <body>
@@ -3041,7 +3038,7 @@
 
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://notify.waxsweden.org/static/assets/waxjs.js"></script>
+  <script src="/js/wharfkit-staking-4.0.1.js"></script>
   <script>
 
     // Burger menu functionality
@@ -3098,10 +3095,20 @@
 
     // Global variables
     let wallet;
-    let wax;
-    let anchorLink;
-    let anchorSession;
+    let wharfSession = null;
     let userAccount = null;
+    const WAX_CHAIN_ID = '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4';
+    const anchorPlugin = new WharfKitStaking.WalletPluginAnchor();
+    const cloudWalletPlugin = new WharfKitStaking.WalletPluginCloudWallet();
+    const sessionKit = new WharfKitStaking.SessionKit({
+      appName: 'pixeljourney',
+      chains: [{
+        id: WAX_CHAIN_ID,
+        url: 'https://wax.greymass.com',
+      }],
+      ui: new WharfKitStaking.WebRenderer(),
+      walletPlugins: [anchorPlugin, cloudWalletPlugin],
+    });
     let stakedAssets = [];
     let userAssets = [];
     let selectedAssets = [];
@@ -3199,24 +3206,24 @@
       confirmUnstakeBtn.addEventListener('click', () => unstakeAssets(selectedUnstakeAssets));
       darkModeToggle.addEventListener('click', toggleDarkMode);
 
-      const transport = new AnchorLinkBrowserTransport({
-        /** CSS class prefix, defaults to `anchor-link` */
-        classPrefix: 'anchor-link',
-        /** Whether to inject CSS styles in the page header, defaults to true. */
-        injectStyles: true,
-        /** Whether to display request success and error messages, defaults to true */
-        requestStatus: false,
-        /** Local storage prefix, defaults to `anchor-link`. */
-        storagePrefix: 'anchor-link',
-        /**
-         * Whether to use Greymass Fuel for low resource accounts, defaults to false.
-         *  Note that this service is not available on all networks, and will automatically
-         *  determine based on chain id if it should be enabled or not.
-         */
-        disableGreymassFuel: false,
-        /** Referral account to use for Greymass Fuel. */
-        fuelReferrer: 'pixeljourney',
-      })
+      async function transactFarmAction(action, expireSeconds) {
+        if (!wharfSession) {
+          throw new Error('No wallet connected');
+        }
+        return wharfSession.transact({ actions: [action] }, { expireSeconds });
+      }
+
+      async function getFarmTableRows(body) {
+        const response = await fetch('https://wax.greymass.com/v1/chain/get_table_rows', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) {
+          throw new Error('Failed to read farm table rows');
+        }
+        return response.json();
+      }
 
       document.getElementById('claimButton').addEventListener('click', claimRewards);
 
@@ -3363,45 +3370,23 @@
             });
           }
 
-          // WAX Cloud Wallet login
-          wax = new waxjs.WaxJS({
-            rpcEndpoint: 'https://wax.greymass.com',
-            tryAutoLogin: false // Disable auto-login to prevent conflicts
-          });
-
           // Create wallet selection modal
           const walletChoice = await showWalletSelection();
 
           if (walletChoice === 'wax') {
-            showConnectionLoading('Connecting to WAX Cloud Wallet...');
-            updateLoadingProgress(0, 'Connecting to WAX Cloud Wallet...');
-            userAccount = await wax.login();
-
+            showConnectionLoading('Connecting to My Cloud Wallet...');
+            updateLoadingProgress(0, 'Connecting to My Cloud Wallet...');
+            const loginResult = await sessionKit.login({}, { walletPlugin: cloudWalletPlugin });
+            wharfSession = loginResult.session;
+            userAccount = String(wharfSession.actor);
             wallet = 'wax';
           } else if (walletChoice === 'anchor') {
             showConnectionLoading('Connecting to Anchor Wallet...');
             updateLoadingProgress(0, 'Connecting to Anchor Wallet...');
-            // Anchor Wallet login
-            anchorLink = new AnchorLink({
-              transport,
-              chains: [
-                {
-                  chainId: '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4',
-                  nodeUrl: 'https://wax.greymass.com',
-                },
-              ],
-            });
-
-            const identity = await anchorLink.login('pixeljourney');
-            anchorSession = identity.session;
-            userAccount = identity.session.auth.toString().split('@')[0];
+            const loginResult = await sessionKit.login({}, { walletPlugin: anchorPlugin });
+            wharfSession = loginResult.session;
+            userAccount = String(wharfSession.actor);
             wallet = 'anchor';
-          }
-          else if (walletChoice === 'wombat') {
-            showConnectionLoading('Connecting to Wombat Wallet...');
-            updateLoadingProgress(0, 'Connecting to Wombat Wallet...');
-            userAccount = await loginWithWombat();
-            wallet = 'wombat';
           } else {
             hideConnectionLoading();
             return; // User cancelled
@@ -3570,20 +3555,13 @@
         if (isLoggingOut) return;
 
         try {
-          // Check WAX Cloud Wallet first. If waxjs.js did not load, there is no
-          // Cloud Wallet session to restore, so continue to the Anchor check.
-          if (typeof waxjs !== 'undefined' && waxjs.WaxJS) {
-          wax = new waxjs.WaxJS({
-            rpcEndpoint: 'https://wax.greymass.com',
-            tryAutoLogin: true
-          });
-
-          // First try WAX Cloud Wallet auto-login
-          const isWaxAutoLogin = await wax.isAutoLoginAvailable();
-          if (isWaxAutoLogin) {
+          const restoredSession = await sessionKit.restore();
+          if (restoredSession) {
             showConnectionLoading('Checking for existing session...');
             updateLoadingProgress(0, 'Checking for existing session...');
-            userAccount = wax.userAccount;
+            wharfSession = restoredSession;
+            userAccount = String(restoredSession.actor);
+            wallet = restoredSession.walletPlugin && restoredSession.walletPlugin.id === 'anchor' ? 'anchor' : 'wax';
 
             // Update loading progress to user data step
             updateLoadingProgress(1, 'Loading user data...');
@@ -3647,154 +3625,6 @@
             hideConnectionLoading();
             return;
           }
-          }
-
-
-
-          // Initialize AnchorLink if not already done
-          if (!anchorLink) {
-            anchorLink = new AnchorLink({
-              transport: new AnchorLinkBrowserTransport(),
-              chains: [{
-                chainId: '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4',
-                nodeUrl: 'https://wax.greymass.com',
-              }],
-            });
-          }
-
-          // Try to restore session
-          const session = await anchorLink.restoreSession('pixeljourney');
-          if (session) {
-            // If WAX auto-login not available, try Anchor Wallet
-            showConnectionLoading('Checking Anchor Wallet session...');
-            updateLoadingProgress(0, 'Checking Anchor Wallet session...');
-            anchorSession = session;
-            userAccount = session.auth.toString().split('@')[0];
-
-            // Update loading progress to user data step
-            updateLoadingProgress(1, 'Loading user data...');
-
-            // Update all account displays
-            accountName.textContent = userAccount;
-            headerAccountName.textContent = userAccount;
-            mobileAccountName.textContent = userAccount;
-            mobileHeaderAccountName.textContent = userAccount;
-
-            // Show account info sections
-            accountInfo.style.display = 'block';
-            headerAccountInfo.style.display = 'flex';
-            mobileAccountInfo.style.display = 'block';
-            mobileHeaderAccount.style.display = 'flex';
-
-            // Update login buttons
-            loginButton.textContent = 'Log Out';
-            headerLoginButton.style.display = 'none';
-            mobileLoginButton.style.display = 'none';
-            loginButton.classList.remove('btn');
-            loginButton.classList.add('logout-btn');
-
-                  // Update immediately
-      updateBalanceDisplay();
-
-            // Update loading progress to inventory step
-            updateLoadingProgress(2, 'Loading NFT inventory...');
-
-            // Show rewards section as soon as it's ready
-            document.querySelector('.rewards-section').style.display = 'block';
-
-            // Don't show dashboard row until inventory is loaded
-            dashboardRow.style.display = 'none';
-
-            // Update loading progress to staking power step
-            updateLoadingProgress(3, 'Calculating staking power...');
-
-            // Show UI elements
-            totalPowerCard.style.display = 'block';
-            // statsBar is now hidden by default
-            templateCard.style.display = 'block';
-
-            // Fetch staked assets (this is quick)
-            await fetchStakedAssets();
-            await fetchClaimableRewards();
-
-
-            // Show all templates in greyed out form
-            updateTemplateGridWithAllTemplates();
-
-            // Load user inventory automatically
-            await loadUserInventory();
-
-            // Complete loading process
-            hideConnectionLoading();
-          }
-
-          // Wombat auto-login is disabled. The Wombat front end was down on 30 Dec 2026.
-          if (false && window.wombat) {
-            showConnectionLoading('Checking Wombat Wallet session...');
-            const account = await window.wombat.getUserAccount();
-            if (account) {
-              userAccount = account;
-              wallet = 'wombat';
-
-              // Update all account displays
-              accountName.textContent = userAccount;
-              headerAccountName.textContent = userAccount;
-              mobileAccountName.textContent = userAccount;
-              mobileHeaderAccountName.textContent = userAccount;
-
-              // Show account info sections
-              accountInfo.style.display = 'block';
-              headerAccountInfo.style.display = 'flex';
-              mobileAccountInfo.style.display = 'block';
-              mobileHeaderAccount.style.display = 'flex';
-
-
-  // Show quick claim section after wallet connection
-  quickClaimSection.style.display = 'block';
-
-              // Update login buttons
-              loginButton.textContent = 'Log Out';
-              headerLoginButton.style.display = 'none';
-              mobileLoginButton.style.display = 'none';
-              loginButton.classList.remove('btn');
-              loginButton.classList.add('logout-btn');
-
-              // Update PXJ balance and start refresh interval
-              startBalanceRefresh();
-
-              // Update loading progress to inventory step
-              updateLoadingProgress(2, 'Loading NFT inventory...');
-
-              // Don't show dashboard row until inventory is loaded
-              dashboardRow.style.display = 'none';
-
-              // Load staked assets
-              await fetchStakedAssets();
-
-              // Fetch rewards immediately after login
-              await fetchClaimableRewards();
-
-              // Show rewards section as soon as it's ready
-              document.querySelector('.rewards-section').style.display = 'block';
-
-              // Update loading progress to staking power step
-              updateLoadingProgress(3, 'Calculating staking power...');
-
-              // Show UI elements
-              totalPowerCard.style.display = 'block';
-              templateCard.style.display = 'block';
-
-
-              // Show all templates in greyed out form
-              updateTemplateGridWithAllTemplates();
-              // Load user inventory automatically
-              await loadUserInventory();
-
-              // Complete loading process
-              hideConnectionLoading();
-              return;
-            }
-          }
         } catch (error) {
           hideConnectionLoading();
           const detail = error && error.message ? error.message : String(error || '');
@@ -3802,8 +3632,6 @@
             showErrorMessage('Could not restore the saved wallet session: ' + detail);
           }
         }
-
-
       }
 
       // Modified logout function
@@ -3818,30 +3646,11 @@
             autoLoginInterval = null;
           }
 
-          // Disable WaxJS auto-login completely
-          if (wax) {
+          if (wharfSession) {
             try {
-              // First disable auto-login
-              wax.autoLogin = false;
-
-              // Then perform logout
-              if (typeof wax.logout === 'function') {
-                await wax.logout();
-              }
-
-              // Force WaxJS to forget user
-              wax.userAccount = null;
+              await sessionKit.logout(wharfSession);
             } catch (e) {
-              console.warn('WaxJS logout cleanup error:', e);
-            }
-          }
-
-          // Anchor Wallet cleanup
-          if (anchorLink && anchorSession) {
-            try {
-              await anchorLink.removeSession('pixeljourney', anchorSession.auth);
-            } catch (e) {
-              console.warn('Anchor logout cleanup error:', e);
+              console.warn('Wallet logout cleanup error:', e);
             }
           }
           /*
@@ -3855,9 +3664,7 @@
               } */
 
           // Clear all references
-          wax = null;
-          anchorLink = null;
-          anchorSession = null;
+          wharfSession = null;
           userAccount = null;
           stakedAssets = [];
           userAssets = [];
@@ -4313,21 +4120,7 @@
             }
           };
 
-          let result;
-          if (wax && wax.api) {
-            // WAX Cloud Wallet
-            result = await wax.api.transact({
-              actions: [action]
-            }, {
-              blocksBehind: 3,
-              expireSeconds: 30
-            });
-          } else if (anchorLink && anchorSession) {
-            // Anchor Wallet
-            result = await anchorSession.transact({ action });
-          } else {
-            throw new showErrorMessage('No wallet connected');
-          }
+          const result = await transactFarmAction(action, 30);
 
           showSuccessMessage('Rewards claimed successfully!', result);
 
@@ -4366,20 +4159,8 @@
           let lower_bound = '';
           let more = true;
 
-          // Create a new wax instance if needed (without login)
-          let rpcEndpoint;
-          if (!wax) {
-            wax = new waxjs.WaxJS({
-              rpcEndpoint: 'https://wax.greymass.com',
-              tryAutoLogin: false
-            });
-          }
-
-          // Use the wax.rpc regardless of login method
-          const rpc = wax.rpc;
-
           while (more) {
-            const result = await rpc.get_table_rows({
+            const result = await getFarmTableRows({
               code: 'farms.waxdao',
               scope: 'farms.waxdao',
               table: 'stakednfts',
@@ -5157,29 +4938,7 @@
             },
           };
 
-          let result;
-          if (wax && wax.api) {
-            // WAX Cloud Wallet
-            result = await wax.api.transact({
-              actions: [action]
-            }, {
-              blocksBehind: 3,
-              expireSeconds: 90,
-            });
-          } else if (anchorLink && anchorSession) {
-            // Anchor Wallet
-            result = await anchorSession.transact({ action });
-          } else if (window.wombat) {
-            // Wombat Wallet
-            result = await window.wombat.api.transact({
-              actions: [action]
-            }, {
-              blocksBehind: 3,
-              expireSeconds: 90,
-            });
-          } else {
-            throw new Error('No wallet connected');
-          }
+          const result = await transactFarmAction(action, 90);
 
           // Update local data
           assetIds.forEach(assetId => {
@@ -5222,29 +4981,7 @@
             },
           };
 
-          let result;
-          if (wax && wax.api) {
-            // WAX Cloud Wallet
-            result = await wax.api.transact({
-              actions: [action]
-            }, {
-              blocksBehind: 3,
-              expireSeconds: 90,
-            });
-          } else if (anchorLink && anchorSession) {
-            // Anchor Wallet
-            result = await anchorSession.transact({ action });
-          } else if (window.wombat) {
-            // Wombat Wallet
-            result = await window.wombat.api.transact({
-              actions: [action]
-            }, {
-              blocksBehind: 3,
-              expireSeconds: 90,
-            });
-          } else {
-            throw new Error('No wallet connected');
-          }
+          const result = await transactFarmAction(action, 90);
 
           updateTemplateGrid();
           updateStats();
@@ -5733,10 +5470,10 @@
 
       // Function to fetch token prices from Alcor Exchange
       async function fetchPrices() {
-        const apiUrlPXJ = "https://alcor.exchange/api/v2/tokens/pxj-pixeljourney";
-        const apiUrlWUF = "https://alcor.exchange/api/v2/tokens/wuf-wuffi";
-        const apiUrlWAX = "https://alcor.exchange/api/v2/tokens/wax-eosio.token";
-        const apiUrlWPIXAL = "https://alcor.exchange/api/v2/tokens/wpixal-pixeljourney";
+        const apiUrlPXJ = "https://wax.alcor.exchange/api/v2/tokens/pxj-pixeljourney";
+        const apiUrlWUF = "https://wax.alcor.exchange/api/v2/tokens/wuf-wuffi";
+        const apiUrlWAX = "https://wax.alcor.exchange/api/v2/tokens/wax-eosio.token";
+        const apiUrlWPIXAL = "https://wax.alcor.exchange/api/v2/tokens/wpixal-pixeljourney";
 
         try {
           const pxjResponse = await fetch(apiUrlPXJ);
