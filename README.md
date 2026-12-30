@@ -37,7 +37,7 @@ Rather than rushing rigid hype cycles, Pixel Journey operates on **flexible, mil
 * **The Sustainable $PXJ Economy:** Engineered for multi-year longevity with a planned yearly issue of about 10% of remaining unissued supply. The 6 Jan 2026 issue of 810,000,000 PXJ went equally to `defi.pxj`, `collect.pxj`, `dev.pxj`, `team.pxj`, and `dao.pxj`. `craft.pxj` is not an annual vault.
 
 ### ⚙️ Phase 2: Ecosystem Mechanics & Community Governance (2024 – 2025)
-* **Recycling, Blending & Crafting:** Pixel Ingredient Packs and crafting loops teach on-chain asset management. `pixelpack.pixeljourney.xyz` is not linked as a live unpacker.
+* **Recycling, Blending & Crafting:** Each Pixal recycled into a Pixel Ingredient Pack costs PXJ plus the burned Pixal. The PXJ price rises every 500 Pixals burned. On 30 Dec 2026, 2,515 Pixals had been burned, blend `37700` cost 12,000 PXJ, and the next step on chain was 18,000 PXJ. `pixelpack.pixeljourney.xyz` is not linked as a live unpacker.
 * **The Rock Council & Leaderboards:** Established community-driven governance via the **WaxRocks / Rock Council**, the **$KING of Pixals** mechanics, and live progression tracking at [**lb.pixeljourney.xyz**](https://lb.pixeljourney.xyz).
 * **Cross-Chain Horizons:** Expanded our educational footprint and bridging guides across **Ethereum, Polygon, Base, and Solana**, turning single-chain collectors into confident multi-chain navigators.
 
